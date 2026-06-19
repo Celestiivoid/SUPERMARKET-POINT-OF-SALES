@@ -282,17 +282,22 @@ public class POINTOFSALES {
             if(amount <= 0) {
                 System.out.println("Cannot set 0 or negative numbers.");
                 continue;
-            } else if (amount > cartQuantity.get(remove - 1)) {
-                System.out.println("Cannot remove more or less than you own.");
-                cartProduct.remove(remove - 1);
-                cartQuantity.remove(remove - 1);
-                cartPricetotal.remove(remove - 1);
+            }
+
+            else if (amount > cartQuantity.get(remove - 1)) {
+                System.out.println("Cannot remove more than you own.");
                 return;
             }
 
                 Stock.set(remove - 1, Stock.get(remove - 1) + amount);
                 cartQuantity.set(remove - 1, cartQuantity.get(remove - 1) - amount);
                 cartPricetotal.set(remove - 1, cartPricetotal.get(remove - 1) - Price.get(remove - 1) * amount );
+
+            if(cartQuantity.get(remove - 1) == 0) {
+                cartProduct.remove(remove - 1);
+                cartQuantity.remove(remove - 1);
+                cartPricetotal.remove(remove - 1);
+            }
 
                 System.out.println("Successfully removed!");
                 return;
@@ -333,6 +338,10 @@ public class POINTOFSALES {
                 System.out.println("Cannot set 0 or negative numbers.");
                 continue;
             }
+            if(pay < total) {
+                System.out.println("Insufficient cash!");
+                continue;
+            }
 
             change = pay -= total;
             paytotal += pay += total;
@@ -343,12 +352,9 @@ public class POINTOFSALES {
                 + "x = " + cartPricetotal.get(j));
             }
 
-            for(int i = 0; i < cartProduct.size() && i < cartQuantity.size() && i < cartPricetotal.size(); i++) {
-                cartProduct.clear();
-                cartQuantity.clear();
-                cartPricetotal.clear();
-            }
-
+            cartProduct.clear();
+            cartQuantity.clear();
+            cartPricetotal.clear();
             System.out.println("TOTAL: " + total);
             System.out.println("CASH: " + paytotal);
             System.out.println("CHANGE: " + change);
