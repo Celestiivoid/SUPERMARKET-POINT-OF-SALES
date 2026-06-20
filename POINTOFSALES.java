@@ -310,7 +310,7 @@ public class POINTOFSALES {
         Double change = 0.0;
 
         System.out.println("=====CHECKOUT-PRODUCTS=====");
-            System.out.println("Your cart: ");
+            System.out.println("YOUR CART: ");
             if(cartProduct.isEmpty()) {
                 System.out.println("Your cart is empty!");
                 return;
